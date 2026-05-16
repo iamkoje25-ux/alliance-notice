@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alliance War Notice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #fff;
+      color: #111;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 2px solid #111;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+    }
+    .header-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Language switcher */
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 36px;
+    }
+    .lang-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      background: #fff;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn:hover {
+      border-color: #111;
+      color: #111;
+    }
+    .lang-btn.active {
+      background: #111;
+      border-color: #111;
+      color: #fff;
+    }
+
+    /* Notices */
+    .notice { display: none; }
+    .notice.active { display: block; }
+
+    .section {
+      padding: 24px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .section:last-child { border-bottom: none; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #aaa;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .section-body { color: #333; font-weight: 400; }
+    .section-body p { margin-bottom: 8px; }
+    .section-body p:last-child { margin-bottom: 0; }
+
+    .time-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      background: #f4f4f4;
+      padding: 3px 10px;
+      border-radius: 4px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .hl { font-weight: 600; color: #111; }
+    .danger { font-weight: 600; color: #c00; }
+    .note { font-size: 13px; color: #888; margin-top: 2px; }
+
+    .step-box {
+      margin-top: 12px;
+      background: #f7f7f7;
+      border-left: 3px solid #111;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #222;
+    }
+    .step-box .arr { color: #aaa; margin: 0 6px; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-label">Alliance War · Defense Protocol</div>
+    <h1>Level 7 Ancient Royal Court — Notice</h1>
+  </div>
+
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('en', this)">🇬🇧 English</button>
+    <button class="lang-btn" onclick="setLang('es', this)">🇪🇸 Español</button>
+    <button class="lang-btn" onclick="setLang('fr', this)">🇫🇷 Français</button>
+    <button class="lang-btn" onclick="setLang('de', this)">🇩🇪 Deutsch</button>
+    <button class="lang-btn" onclick="setLang('ja', this)">🇯🇵 日本語</button>
+    <button class="lang-btn" onclick="setLang('ko', this)">🇰🇷 한국어</button>
+  </div>
+
+  <!-- ENGLISH -->
+  <div class="notice active" id="lang-en">
+    <div class="section">
+      <div class="section-header"><span class="section-num">01</span><span class="section-title">Initial Defense</span></div>
+      <div class="section-body">
+        <p><span class="time-tag">⏱ 11:00 Server Time</span></p>
+        <p>All alliance members must <span class="hl">prevent the enemy from capturing tiles</span> as soon as the war begins.</p>
+        <p class="note">Deploy your strongest 1–2 squads.</p>
+        <p><span class="hl">How to defend:</span><br>
+          · Reinforce front-line portals and tiles under attack (multiple reinforcements allowed).<br>
+          · Eliminate enemies by targeting their APCs.<br>
+          · If an enemy portal is placed, <span class="danger">attack and destroy it immediately</span>.
+        </p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">02</span><span class="section-title">Protecting the Royal Court</span></div>
+      <div class="section-body">
+        <p>As the enemy approaches the Level 7 Ancient Royal Court, we split roles:</p>
+        <p><span class="hl">R3 Members:</span> Reinforce the Royal Court with your strongest squads.<br>
+        <span class="note">Only squads with 1.8G power or higher should reinforce.</span></p>
+        <p><span class="hl">Other Members:</span> Attack enemy vehicles, portals, and tiles around the Level 7 area and protect our alliance portals and tiles.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">03</span><span class="section-title">Portal Emergency Defense</span></div>
+      <div class="section-body">
+        <p>If your portal is under attack, <span class="danger">use Relic Skill 2 immediately</span>:</p>
+        <div class="step-box">Watchtower <span class="arr">→</span> Skill 2 <span class="arr">→</span> Activate "Structural Reinforcement"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESPAÑOL -->
+  <div class="notice" id="lang-es">
+    <div class="section">
+      <div class="section-header"><span class="section-num">01</span><span class="section-title">Defensa Inicial</span></div>
+      <div class="section-body">
+        <p><span class="time-tag">⏱ 11:00 Hora del Servidor</span></p>
+        <p>Todos los miembros deben <span class="hl">impedir que el enemigo capture casillas</span> desde el inicio.</p>
+        <p class="note">Despliega tus 1–2 escuadrones más poderosos.</p>
+        <p><span class="hl">Cómo defender:</span><br>
+          · Refuerza los portales de primera línea y las casillas atacadas (múltiples refuerzos permitidos).<br>
+          · Elimina enemigos atacando sus VAP.<br>
+          · Si hay un portal enemigo, <span class="danger">atácalo y destrúyelo de inmediato</span>.
+        </p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">02</span><span class="section-title">Protección de la Corte Real</span></div>
+      <div class="section-body">
+        <p>Al acercarse el enemigo, dividimos los roles:</p>
+        <p><span class="hl">Miembros R3:</span> Refuerza la Corte Real de Nivel 7 con tus mejores escuadrones.<br>
+        <span class="note">Solo escuadrones con 1.8G de poder o más.</span></p>
+        <p><span class="hl">Otros miembros:</span> Ataca vehículos, portales y casillas enemigas y protege los de nuestra alianza.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">03</span><span class="section-title">Defensa de Emergencia del Portal</span></div>
+      <div class="section-body">
+        <p>Si tu portal está bajo ataque, <span class="danger">usa la Habilidad 2 de la Reliquia de inmediato</span>:</p>
+        <div class="step-box">Torre de Vigilancia <span class="arr">→</span> Habilidad 2 <span class="arr">→</span> Activar "Refuerzo Estructural"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRANÇAIS -->
+  <div class="notice" id="lang-fr">
+    <div class="section">
+      <div class="section-header"><span class="section-num">01</span><span class="section-title">Défense Initiale</span></div>
+      <div class="section-body">
+        <p><span class="time-tag">⏱ 11:00 Heure du Serveur</span></p>
+        <p>Tous les membres doivent <span class="hl">empêcher l'ennemi de capturer des tuiles</span> dès le début.</p>
+        <p class="note">Déployez vos 1 à 2 escouades les plus puissantes.</p>
+        <p><span class="hl">Comment défendre :</span><br>
+          · Renforcez les portails de première ligne et les tuiles attaquées (plusieurs renforts autorisés).<br>
+          · Éliminez les ennemis en ciblant leurs VPA.<br>
+          · Si un portail ennemi est placé, <span class="danger">attaquez-le et détruisez-le immédiatement</span>.
+        </p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">02</span><span class="section-title">Protection de la Cour Royale</span></div>
+      <div class="section-body">
+        <p>Lorsque l'ennemi approche, nous divisons les rôles :</p>
+        <p><span class="hl">Membres R3 :</span> Renforcez la Cour Royale de Niveau 7 avec vos meilleures escouades.<br>
+        <span class="note">Seules les escouades avec 1,8G de puissance ou plus doivent renforcer.</span></p>
+        <p><span class="hl">Autres membres :</span> Attaquez les véhicules, portails et tuiles ennemis et protégez les nôtres.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">03</span><span class="section-title">Défense d'Urgence des Portails</span></div>
+      <div class="section-body">
+        <p>Si votre portail est attaqué, <span class="danger">utilisez immédiatement la Compétence 2 de la Relique</span> :</p>
+        <div class="step-box">Tour de Guet <span class="arr">→</span> Compétence 2 <span class="arr">→</span> Activer « Renforcement Structurel »</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEUTSCH -->
+  <div class="notice" id="lang-de">
+    <div class="section">
+      <div class="section-header"><span class="section-num">01</span><span class="section-title">Erste Verteidigung</span></div>
+      <div class="section-body">
+        <p><span class="time-tag">⏱ 11:00 Serverzeit</span></p>
+        <p>Alle Mitglieder müssen <span class="hl">verhindern, dass der Feind Felder einnimmt</span>, sobald der Krieg beginnt.</p>
+        <p class="note">Setzt eure 1–2 stärksten Trupps ein.</p>
+        <p><span class="hl">Wie verteidigen:</span><br>
+          · Verstärkt die vorderen Portale und angegriffene Felder (mehrere Verstärkungen erlaubt).<br>
+          · Eliminiert Feinde durch Angriff auf ihre APCs.<br>
+          · Falls ein feindliches Portal platziert wird, <span class="danger">greift es sofort an und zerstört es</span>.
+        </p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">02</span><span class="section-title">Schutz des Königlichen Hofes</span></div>
+      <div class="section-body">
+        <p>Wenn der Feind näher kommt, teilen wir die Rollen auf:</p>
+        <p><span class="hl">R3-Mitglieder:</span> Verstärkt den Hof der Stufe 7 mit euren stärksten Trupps.<br>
+        <span class="note">Nur Trupps mit 1,8G oder mehr sollen verstärken.</span></p>
+        <p><span class="hl">Andere Mitglieder:</span> Greift feindliche Fahrzeuge, Portale und Felder an und schützt unsere.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">03</span><span class="section-title">Portal-Notfallverteidigung</span></div>
+      <div class="section-body">
+        <p>Falls euer Portal angegriffen wird, <span class="danger">aktiviert sofort Relikt-Fähigkeit 2</span>:</p>
+        <div class="step-box">Wachturm <span class="arr">→</span> Fähigkeit 2 <span class="arr">→</span> „Strukturelle Verstärkung" aktivieren</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 日本語 -->
+  <div class="notice" id="lang-ja">
+    <div class="section">
+      <div class="section-header"><span class="section-num">01</span><span class="section-title">初期防衛</span></div>
+      <div class="section-body">
+        <p><span class="time-tag">⏱ サーバー時間 11:00</span></p>
+        <p>全メンバーは開戦直後から<span class="hl">敵によるタイル占領を阻止</span>してください。</p>
+        <p class="note">最強の1〜2部隊を展開してください。</p>
+        <p><span class="hl">防衛方法：</span><br>
+          · 最前線のポータルと攻撃されているタイルを増援（複数可）。<br>
+          · 敵のAPCを攻撃して排除。<br>
+          · 敵ポータルが設置されたら<span class="danger">直ちに攻撃して破壊</span>してください。
+        </p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">02</span><span class="section-title">王立宮廷の保護</span></div>
+      <div class="section-body">
+        <p>敵が接近したら、役割を分担します：</p>
+        <p><span class="hl">R3メンバー：</span>最強の部隊でレベル7の宮廷を増援してください。<br>
+        <span class="note">戦力1.8G以上の部隊のみ。</span></p>
+        <p><span class="hl">その他のメンバー：</span>レベル7周辺の敵の車両・ポータル・タイルを攻撃し、アライアンスのポータルとタイルを守ってください。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">03</span><span class="section-title">ポータル緊急防衛</span></div>
+      <div class="section-body">
+        <p>ポータルが攻撃された場合、<span class="danger">遺物スキル2を直ちに使用</span>してください：</p>
+        <div class="step-box">ウォッチタワー <span class="arr">→</span> スキル2 <span class="arr">→</span>「構造強化」を発動</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 한국어 -->
+  <div class="notice" id="lang-ko">
+    <div class="section">
+      <div class="section-header"><span class="section-num">01</span><span class="section-title">초기 방어</span></div>
+      <div class="section-body">
+        <p><span class="time-tag">⏱ 서버 시간 11:00</span></p>
+        <p>전쟁 시작과 동시에 모든 동맹원은 <span class="hl">적의 타일 점령을 저지</span>해야 합니다.</p>
+        <p class="note">가장 강한 1~2개 분대를 배치하세요.</p>
+        <p><span class="hl">방어 방법:</span><br>
+          · 전선 포탈 및 공격받는 타일에 지원군 파견 (다중 지원 가능).<br>
+          · 적 APC를 집중 공격해 적을 제거하세요.<br>
+          · 적 포탈이 설치되면 <span class="danger">즉시 공격해 파괴하세요</span>.
+        </p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">02</span><span class="section-title">왕실 법원 보호</span></div>
+      <div class="section-body">
+        <p>적이 접근하면 역할을 분담합니다:</p>
+        <p><span class="hl">R3 멤버:</span> 가장 강한 분대로 레벨7 왕실 법원을 지원하세요.<br>
+        <span class="note">전투력 1.8G 이상의 분대만 지원하세요.</span></p>
+        <p><span class="hl">그 외 멤버:</span> 레벨7 주변 적 차량·포탈·타일을 공격하고, 동맹 포탈과 타일을 보호하세요.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><span class="section-num">03</span><span class="section-title">포탈 긴급 방어</span></div>
+      <div class="section-body">
+        <p>포탈이 공격받을 경우 <span class="danger">유물 스킬2를 즉시 사용하세요</span>:</p>
+        <div class="step-box">감시탑 클릭 <span class="arr">→</span> 스킬 2 탭 <span class="arr">→</span> "구조 강화" 활성화</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  function setLang(code, btn) {
+    document.querySelectorAll('.notice').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('lang-' + code).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
